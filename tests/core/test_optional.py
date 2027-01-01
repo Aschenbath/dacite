@@ -100,6 +100,20 @@ def test_from_dict_with_optional_nested_data_class():
     assert result == Y(x=X(i=1))
 
 
+def test_from_dict_with_optional_nested_data_class_and_none_as_first_union_type():
+    @dataclass
+    class X:
+        i: int
+
+    @dataclass
+    class Y:
+        x: Union[None, X]
+
+    result = from_dict(Y, {"x": {"i": 1}})
+
+    assert result == Y(x=X(i=1))
+
+
 def test_from_dict_with_optional_nested_data_class_and_missing_value():
     @dataclass
     class X:
